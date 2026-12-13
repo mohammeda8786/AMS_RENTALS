@@ -9,6 +9,13 @@ import apiRouter from "./routes/api.routes.js";
 const app = express();
 const isVercel = process.env.VERCEL === "1";
 
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "AMS Rentals Backend is running successfully"
+    });
+});
+
 // Vercel replaces X-Forwarded-For with the client IP, so trust only its edge hop.
 app.set("trust proxy", isVercel || process.env.NODE_ENV === "production" ? 1 : false);
 if (isVercel) {
