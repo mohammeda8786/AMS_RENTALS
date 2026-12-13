@@ -9,6 +9,7 @@ export function createAuthRateLimiters({
     windowMs: 15 * 60 * 1000,
     standardHeaders: "draft-7",
     legacyHeaders: false,
+    validate: { forwardedHeader: process.env.VERCEL !== "1" },
   };
   return {
     loginIpLimiter: rateLimit({

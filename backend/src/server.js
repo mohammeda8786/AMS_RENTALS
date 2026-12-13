@@ -2,7 +2,7 @@ import app from  "./app.js";
 import { connectDB } from "./config/database.js";
 import {env} from "./config/env.js";
 import { initializeDemoOwner } from "./config/demo-owner.js";
-const startServer = async() => {
+const startServer = async () => {
     try{
         await connectDB();
         if (env.demoMode) {
@@ -28,10 +28,7 @@ const startServer = async() => {
 
     }
 };
-// app.listen(env.port, () =>{
-//     console.log(`Vandiserver is running on port ${env.port}`);
-//     console.log(`Server URL: http://localhost:${env.port}`);
-//     console.log(`Health Check: http://localhost:${env.port}/api/v1/health`);
-// });
 
-export default startServer();
+if (process.env.VERCEL !== "1") void startServer();
+
+export default app;

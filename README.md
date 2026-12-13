@@ -91,6 +91,10 @@ The root `backend/.env.example` and `frontend/.env.example` are templates for a 
    `VITE_API_URL` is embedded in the public frontend bundle and must contain no credentials or other secrets. Use HTTPS for both deployed origins. Keeping frontend and API on the same registered domain (for example `app.example.com` and `api.example.com`) is recommended for reliable secure-cookie behavior.
 5. Deploy the backend as a Node.js service and the frontend as a static Vite build. The backend host must provide outbound access to Atlas and pass its listening `PORT` to the process. After deployment, check `https://api.example.com/api/v1/health`, then sign in through the frontend and verify that authenticated requests work.
 
+### Deploying the backend on Vercel
+
+Set the Vercel project root directory to `backend`. Vercel detects the default-exported Express app in `src/app.js` (and `src/server.js` also exports the app without starting a listener in the Vercel runtime). The function connects to MongoDB on demand and reuses the connection across warm invocations. Vercel documents that it overwrites `X-Forwarded-For` with the public client IP; the app trusts exactly one proxy hop for IP-based rate limiting and ignores the unsupported `Forwarded` header. Requests where that trusted client IP is unavailable fail closed. Local development keeps proxy trust disabled.
+
 ## Rental accounts and Aadhaar
 
 New rental accounts require the renter's 12-digit Aadhaar number. The backend encrypts it with AES-256-GCM before storing it in MongoDB. The Main Accounts table masks the number by default and lets the owner reveal it; other rental-account API responses omit it. The renter's address is stored separately as entered.

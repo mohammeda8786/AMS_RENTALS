@@ -26,7 +26,7 @@ export default function LandingPage() {
   return (
     <div className="landing-page">
       <header className="landing-nav">
-        <Link className="brand-lockup" to="/" aria-label="VandiRent home"><span className="brand-mark">V</span><span className="brand-name">vandi<span>rent</span></span></Link>
+        <Link className="brand-lockup" to="/" aria-label="AMS Rentals home"><img className="h-14 w-24 object-contain sm:h-16 sm:w-28" src="/images/ams-rentals-logo.png" alt="AMS Rentals" /></Link>
         <button className="icon-button nav-menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="landing-menu" onClick={() => setMenuOpen(!menuOpen)}><Menu size={22} /></button>
         <nav id="landing-menu" className={menuOpen ? "landing-links landing-links-open" : "landing-links"}>
           <a href="#carts" onClick={() => setMenuOpen(false)}>Our carts</a><a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a><a href="#benefits" onClick={() => setMenuOpen(false)}>Why VandiRent</a>
@@ -79,7 +79,7 @@ export default function LandingPage() {
 
         <section className="contact-banner"><div><span className="eyebrow eyebrow-light">HAVE A QUESTION?</span><h2>Let’s get your business<br />rolling.</h2><p>{contact?.contactPhone || contact?.contactEmail ? "Talk to our team to learn more about the right cart for you." : "Sign in to connect with your VandiRent manager."}</p>{contact?.contactPhone && <a className="contact-detail" href={`tel:${contact.contactPhone}`}>{contact.contactPhone}</a>}{contact?.contactEmail && <a className="contact-detail" href={`mailto:${contact.contactEmail}`}>{contact.contactEmail}</a>}</div><a className="button button-light" href={contactHref}>{contactLabel} <ArrowUpRight size={16} /></a></section>
       </main>
-      <footer className="landing-footer"><Link className="brand-lockup" to="/"><span className="brand-mark">V</span><span className="brand-name">vandi<span>rent</span></span></Link><span>Made for the people who make the streets come alive.</span><div><a href="#carts">Explore</a><Link to="/login">Log in</Link><span>© {new Date().getFullYear()} VandiRent</span></div></footer>
+      <footer className="landing-footer"><Link className="brand-lockup" to="/" aria-label="AMS Rentals home"><img className="h-14 w-24 object-contain sm:h-16 sm:w-28" src="/images/ams-rentals-logo.png" alt="AMS Rentals" /></Link><span>Made for the people who make the streets come alive.</span><div><a href="#carts">Explore</a><Link to="/login">Log in</Link><span>© {new Date().getFullYear()} VandiRent</span></div></footer>
     </div>
   );
 }

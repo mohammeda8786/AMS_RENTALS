@@ -78,13 +78,10 @@ function LimitedWorkspace({ user, signOut }) {
     <div className="min-h-screen md:flex">
       <aside className="app-sidebar flex w-full shrink-0 flex-col border-b border-slate-200 px-5 py-5 md:min-h-screen md:w-64 md:border-b-0 md:border-r md:px-6">
         <div className="flex items-center gap-3">
-          <span className="catalogue-mark" aria-hidden="true">A</span>
-          <div>
-            <p className="app-brand-name">AMS <span>Rent</span></p>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">
-              {role === "collector" ? t("Collector workspace") : t("Customer workspace")}
-            </p>
-          </div>
+          <img className="h-[76px] w-[114px] shrink-0 object-contain" src="/images/ams-rentals-logo.png" alt="AMS Rentals" />
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">
+            {role === "collector" ? t("Collector workspace") : t("Customer workspace")}
+          </p>
         </div>
         <div className="mt-8 px-3"><LanguageToggle /></div>
         <p className="mt-4 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">{t("Menu")}</p>
@@ -154,11 +151,8 @@ export default function App() {
     <div className="min-h-screen md:flex">
       <aside className="app-sidebar flex w-full shrink-0 flex-col border-b border-slate-200 px-5 py-5 md:min-h-screen md:w-64 md:border-b-0 md:border-r md:px-6">
         <div className="flex items-center gap-3">
-          <span className="catalogue-mark" aria-hidden="true">A</span>
-          <div>
-            <p className="app-brand-name">AMS <span>Rent</span></p>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">{t("Thallu Vandi Rentals")}</p>
-          </div>
+          <img className="h-[76px] w-[114px] shrink-0 object-contain" src="/images/ams-rentals-logo.png" alt="AMS Rentals" />
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">{t("Thallu Vandi Rentals")}</p>
         </div>
         <div className="mt-8 px-3"><LanguageToggle /></div>
         <p className="mt-4 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">{t("Menu")}</p>

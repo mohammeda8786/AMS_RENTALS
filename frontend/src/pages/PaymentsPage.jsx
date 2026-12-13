@@ -15,11 +15,12 @@ function printReceipt(payment) {
   })[character]);
   const name = escapeHtml(payment.rental?.customer?.name || "Customer");
   const cartName = escapeHtml(payment.rental?.cart?.name || "Rental cart");
+  const logoUrl = new URL("/images/ams-rentals-logo.png", window.location.origin).href;
   const method = escapeHtml(payment.method);
   const amount = Number(payment.amount).toLocaleString("en-IN");
   const receiptId = escapeHtml(payment._id);
   const paidAt = escapeHtml(new Date(payment.paidAt).toLocaleString("en-IN"));
-  win.document.write(`<html><head><title>Payment receipt</title><style>body{font:16px Arial;color:#0f172a;padding:36px}.receipt{border:1px solid #dbe5df;border-radius:16px;padding:26px}.brand{color:#064e3b;font-weight:bold;font-size:22px}.label{color:#617068;font-size:13px;margin-top:22px}.amount{font-size:32px;font-weight:bold;margin:8px 0}.line{border-top:1px solid #e6ece8;margin:18px 0}</style></head><body><div class="receipt"><div class="brand">VandiRent</div><div class="label">PAYMENT RECEIPT</div><div class="amount">₹${amount}</div><div class="line"></div><p><b>Received from</b><br>${name}</p><p><b>Rental</b><br>${cartName}</p><p><b>Payment method</b><br>${method.toUpperCase()}</p><p><b>Paid on</b><br>${paidAt}</p><p><b>Receipt ID</b><br>${receiptId}</p><div class="line"></div><small>Thank you. Keep this receipt for your records.</small></div><script>window.onload=()=>window.print()</script></body></html>`);
+  win.document.write(`<html><head><title>Payment receipt</title><style>body{font:16px Arial;color:#0f172a;padding:36px}.receipt{border:1px solid #dbe5df;border-radius:16px;padding:26px}.brand{display:block;width:170px;height:110px;object-fit:contain}.label{color:#617068;font-size:13px;margin-top:12px}.amount{font-size:32px;font-weight:bold;margin:8px 0}.line{border-top:1px solid #e6ece8;margin:18px 0}</style></head><body><div class="receipt"><img class="brand" src="${logoUrl}" alt="AMS Rentals"><div class="label">PAYMENT RECEIPT</div><div class="amount">₹${amount}</div><div class="line"></div><p><b>Received from</b><br>${name}</p><p><b>Rental</b><br>${cartName}</p><p><b>Payment method</b><br>${method.toUpperCase()}</p><p><b>Paid on</b><br>${paidAt}</p><p><b>Receipt ID</b><br>${receiptId}</p><div class="line"></div><small>Thank you. Keep this receipt for your records.</small></div><script>window.onload=()=>window.print()</script></body></html>`);
   win.document.close();
   return true;
 }

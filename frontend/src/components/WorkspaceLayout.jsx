@@ -33,8 +33,7 @@ export default function WorkspaceLayout() {
       {mobileOpen && <button className="mobile-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
       <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
         <div className="sidebar-brand">
-          <span className="brand-mark">V</span>
-          {!collapsed && <span className="brand-name">vandi<span>rent</span></span>}
+          <img className="h-14 w-20 object-contain" src="/images/ams-rentals-logo.png" alt="AMS Rentals" />
           <button className="collapse-button" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(!collapsed)}><ChevronLeft size={17} /></button>
         </div>
         <div className="workspace-label">{!collapsed && "WORKSPACE"}</div>

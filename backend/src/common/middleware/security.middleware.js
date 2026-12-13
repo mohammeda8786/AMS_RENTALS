@@ -24,6 +24,7 @@ export const securityMiddleware = [
         limit: 100,
         standardHeaders: "draft-7",
         legacyHeaders: false,
+        validate: { forwardedHeader: process.env.VERCEL !== "1" },
 
         message: {
             success: false,

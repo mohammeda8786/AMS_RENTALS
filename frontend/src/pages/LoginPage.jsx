@@ -278,9 +278,8 @@ export default function LoginPage() {
     <div className="login-page">
       <section className="login-art-panel">
         <div className="login-art-orb" />
-        <Link className="brand-lockup login-brand" to="/">
-          <span className="brand-mark brand-mark-light">A</span>
-          <span className="brand-name brand-name-light">AMS <span>Rent</span></span>
+        <Link className="brand-lockup login-brand rounded-2xl bg-white/95 p-2 shadow-lg" to="/" aria-label="AMS Rentals home">
+          <img className="h-[76px] w-[120px] object-contain" src="/images/ams-rentals-logo.png" alt="AMS Rentals" />
         </Link>
         <div className="login-art-copy">
           <span className="eyebrow eyebrow-light">{text.artEyebrow}</span>
