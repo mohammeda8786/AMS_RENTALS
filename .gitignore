@@ -1,0 +1,18 @@
+node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/dist/
+coverage/
+
+# Local backups are retained in the workspace but should not be committed.
+backups/
+
+# Generated caches, logs, and operating-system files.
+.vite/
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
