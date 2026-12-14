@@ -13,6 +13,7 @@
     "auth:migrate-email": "node scripts/auth-admin.js migrate-email",
     "auth:seed-owner": "node scripts/auth-admin.js seed-owner",
     "auth:claim-demo-owner": "node scripts/auth-admin.js claim-demo-owner",
+    "auth:repair-owner-business": "node scripts/auth-admin.js repair-owner-business",
     "demo:seed": "node scripts/seed-demo.js"
   },
   "dependencies": {

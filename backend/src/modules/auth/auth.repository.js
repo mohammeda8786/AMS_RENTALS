@@ -85,6 +85,53 @@ export class AuthRepository {
     }
   }
 
+  async repairOwnerBusiness({ email, createBusinessName }) {
+    const owner = await this.User.findOne({ email, role: "owner" });
+    if (!owner) throw new Error("No matching owner account exists.");
+
+    const currentBusinessId = owner.business?._id ?? owner.business;
+    if (currentBusinessId) {
+      const currentBusiness = await this.Business.findById(currentBusinessId);
+      if (!currentBusiness || String(currentBusiness.owner) !== String(owner._id)) {
+        throw new Error("The owner's business reference is invalid; refusing to replace it.");
+      }
+      return { linked: false, created: false };
+    }
+
+    const ownedBusinesses = await this.Business.find({ owner: owner._id }).limit(2).lean();
+    if (ownedBusinesses.length > 1) {
+      throw new Error("Multiple businesses belong to this owner; administrative review is required.");
+    }
+
+    let business = ownedBusinesses[0];
+    let created = false;
+    if (!business) {
+      const name = String(createBusinessName || "").trim();
+      if (name.length < 2 || name.length > 120) {
+        throw new Error("No business owned by this account exists. Confirm the business name and rerun with --create.");
+      }
+      business = await this.Business.create({ name, owner: owner._id });
+      created = true;
+    }
+
+    try {
+      const result = await this.User.updateOne(
+        { _id: owner._id, role: "owner", business: null },
+        { $set: { business: business._id }, $inc: { sessionVersion: 1 } }
+      );
+      if (result.modifiedCount !== 1) {
+        throw new Error("The owner account changed during repair; no association was applied.");
+      }
+    } catch (error) {
+      if (created) {
+        await this.Business.deleteOne({ _id: business._id, owner: owner._id });
+      }
+      throw error;
+    }
+
+    return { linked: true, created };
+  }
+
   createAccount(values) {
     return this.User.create(values);
   }

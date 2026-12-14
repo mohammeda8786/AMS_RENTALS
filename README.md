@@ -96,6 +96,20 @@ Set the Vercel project root directory to `backend`. Vercel detects the default-e
 
 For separate Vercel frontend and backend projects, set `CLIENT_URL` in the backend project's Environment Variables to the frontend's exact HTTPS origin (for this deployment, `https://ams-rentals-iugl-fawn.vercel.app`, with no path or trailing slash). The frontend project's `vercel.json` proxies `/api/v1/*` to `https://ams-rentals.vercel.app/api/v1/*`, so do not set a production `VITE_API_URL`. Keep `VITE_DEMO_MODE=false` for production and redeploy the frontend after changing routing. The backend rejects missing or invalid production `CLIENT_URL` values instead of silently allowing only localhost. An initial unauthenticated `/auth/me` request can return 401 and is treated as signed out; successful login/registration must set the session cookies for subsequent requests.
 
+If an existing production owner has no business association, run the repair command with that owner's email while connected to the verified production database:
+
+```powershell
+npm run auth:repair-owner-business -- owner@example.com
+```
+
+It links a `Business` only when its `owner` field matches that account. If no such business exists, it makes no changes. After confirming the intended business name, initialize and link it explicitly:
+
+```powershell
+npm run auth:repair-owner-business -- owner@example.com --create "AMS Rentals"
+```
+
+The command runs only with `NODE_ENV=production`, increments the owner's session version when repairing the link, and does not migrate or delete existing records.
+
 ## Rental accounts and Aadhaar
 
 New rental accounts require the renter's 12-digit Aadhaar number. The backend encrypts it with AES-256-GCM before storing it in MongoDB. The Main Accounts table masks the number by default and lets the owner reveal it; other rental-account API responses omit it. The renter's address is stored separately as entered.

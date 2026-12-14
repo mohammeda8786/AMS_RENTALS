@@ -140,6 +140,34 @@ async function claimDemoOwner() {
   console.log(`Enabled authenticated owner access for ${email}. Existing owner and business IDs were preserved.`);
 }
 
+async function repairOwnerBusiness() {
+  const email = String(process.argv[3] || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    throw new Error("Provide the production owner's email address.");
+  }
+
+  const create = process.argv[4] === "--create";
+  if ((create && process.argv.length !== 6) || (!create && process.argv.length !== 4)) {
+    throw new Error('Use: auth:repair-owner-business <owner-email> [--create "Business name"]');
+  }
+  const businessName = create ? String(process.argv[5]).trim() : undefined;
+  if (create && (businessName.length < 2 || businessName.length > 120)) {
+    throw new Error("The business name must contain 2 to 120 characters.");
+  }
+
+  const result = await new AuthRepository().repairOwnerBusiness({
+    email,
+    createBusinessName: businessName,
+  });
+  if (!result.linked) {
+    console.log("The owner is already linked to their business; no changes were made.");
+  } else if (result.created) {
+    console.log("Created and linked a business for the owner. Existing records were not modified.");
+  } else {
+    console.log("Linked the owner's existing business. Existing records were not modified.");
+  }
+}
+
 async function migrateEmailIndexes() {
   const users = await User.find({}).select("_id email phone").lean();
   const emails = new Map();
@@ -189,9 +217,20 @@ async function migrateEmailIndexes() {
 }
 
 try {
-  const commands = ["setup-owner", "recover-owner", "activate-user", "migrate-email", "seed-owner", "claim-demo-owner"];
+  const commands = [
+    "setup-owner",
+    "recover-owner",
+    "activate-user",
+    "migrate-email",
+    "seed-owner",
+    "claim-demo-owner",
+    "repair-owner-business",
+  ];
   if (!commands.includes(command)) {
     throw new Error(`Use one of: ${commands.join(", ")}.`);
+  }
+  if (command === "repair-owner-business" && env.nodeEnv !== "production") {
+    throw new Error("Set NODE_ENV=production and verify MONGO_URI before repairing a production owner.");
   }
   await connectDB();
   if (command === "setup-owner") await setupOwner();
@@ -199,6 +238,7 @@ try {
   else if (command === "activate-user") await activateUser();
   else if (command === "seed-owner") await seedOwner();
   else if (command === "claim-demo-owner") await claimDemoOwner();
+  else if (command === "repair-owner-business") await repairOwnerBusiness();
   else await migrateEmailIndexes();
 } catch (error) {
   console.error(error.message);
