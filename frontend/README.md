@@ -8,11 +8,13 @@ npm run dev
 ```
 
 The development server forwards `/api` to `http://localhost:5000` by default.
+Production requests use the same-origin `/api/v1` path, which `vercel.json`
+rewrites to the backend without exposing backend cookies cross-site.
 
-For a deployed frontend, set `VITE_API_URL` to the full backend API base:
+For local development against a different API, optionally set `VITE_API_URL`:
 
 ```text
-VITE_API_URL=https://api.example.com/api/v1
+VITE_API_URL=http://127.0.0.1:5000/api/v1
 ```
 
 For a local backend on another port, set `VITE_BACKEND_URL` in `frontend/.env`.

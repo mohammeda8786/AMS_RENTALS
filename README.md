@@ -48,7 +48,7 @@ Requirements: Node.js 22.12 or newer and a reachable MongoDB instance.
    npm --prefix frontend run dev
    ```
 
-   For local frontend development, leave `VITE_API_URL` unset so Vite proxies `/api` to `http://127.0.0.1:5000`; do not copy the deployment frontend example into a local env file unchanged. For deployment, set `VITE_API_URL` at frontend build time to the public API origin including `/api/v1`, and set `CLIENT_URL` on the API to the exact public frontend origin.
+   For local frontend development, leave `VITE_API_URL` unset so Vite proxies `/api` to `http://127.0.0.1:5000`. The Vercel frontend routes production `/api/v1` requests through a same-origin rewrite to the backend; set `CLIENT_URL` on the API to the exact public frontend origin.
 
 ## Local authenticated owner workspace
 
@@ -85,17 +85,16 @@ The root `backend/.env.example` and `frontend/.env.example` are templates for a 
 
    ```text
    VITE_DEMO_MODE=false
-   VITE_API_URL=https://api.example.com/api/v1
    ```
 
-   `VITE_API_URL` is embedded in the public frontend bundle and must contain no credentials or other secrets. Use HTTPS for both deployed origins. Keeping frontend and API on the same registered domain (for example `app.example.com` and `api.example.com`) is recommended for reliable secure-cookie behavior.
-5. Deploy the backend as a Node.js service and the frontend as a static Vite build. The backend host must provide outbound access to Atlas and pass its listening `PORT` to the process. After deployment, check `https://api.example.com/api/v1/health`, then sign in through the frontend and verify that authenticated requests work.
+   Production API requests use the frontend's same-origin `/api/v1` URL. The Vercel rewrite in `frontend/vercel.json` proxies them to the backend; do not set a cross-site production `VITE_API_URL`.
+5. Deploy the backend as a Node.js service and the frontend as a static Vite build. The backend host must provide outbound access to Atlas and pass its listening `PORT` to the process. After deployment, check the frontend's `/api/v1/health`, then sign in through the frontend and verify that authenticated requests work.
 
 ### Deploying the backend on Vercel
 
 Set the Vercel project root directory to `backend`. Vercel detects the default-exported Express app in `src/app.js` (and `src/server.js` also exports the app without starting a listener in the Vercel runtime). The function connects to MongoDB on demand and reuses the connection across warm invocations. Vercel documents that it overwrites `X-Forwarded-For` with the public client IP; the app trusts exactly one proxy hop for IP-based rate limiting and ignores the unsupported `Forwarded` header. Requests where that trusted client IP is unavailable fail closed. Local development keeps proxy trust disabled.
 
-For separate Vercel frontend and backend projects, set `CLIENT_URL` in the backend project's Environment Variables to the frontend's exact HTTPS origin (for example, `https://ams-rentals.vercel.app`, with no path or trailing slash). Set `VITE_API_URL` in the frontend project's Environment Variables to the backend API base (for example, `https://ams-rentals-api.vercel.app/api/v1`). Redeploy both projects after changing these values; Vite embeds `VITE_API_URL` at build time. The backend rejects missing or invalid production `CLIENT_URL` values instead of silently allowing only localhost. An initial unauthenticated `/auth/me` request can return 401 and is treated as signed out; successful login/registration must set the session cookies for subsequent requests.
+For separate Vercel frontend and backend projects, set `CLIENT_URL` in the backend project's Environment Variables to the frontend's exact HTTPS origin (for this deployment, `https://ams-rentals-iugl-fawn.vercel.app`, with no path or trailing slash). The frontend project's `vercel.json` proxies `/api/v1/*` to `https://ams-rentals.vercel.app/api/v1/*`, so do not set a production `VITE_API_URL`. Keep `VITE_DEMO_MODE=false` for production and redeploy the frontend after changing routing. The backend rejects missing or invalid production `CLIENT_URL` values instead of silently allowing only localhost. An initial unauthenticated `/auth/me` request can return 401 and is treated as signed out; successful login/registration must set the session cookies for subsequent requests.
 
 ## Rental accounts and Aadhaar
 
