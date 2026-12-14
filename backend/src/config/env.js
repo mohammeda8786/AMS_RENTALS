@@ -5,6 +5,7 @@ dotenv.config();
 const port = Number(process.env.PORT ?? 5000);
 const nodeEnv = process.env.NODE_ENV ?? "development";
 const isProduction = nodeEnv.toLowerCase() === "production";
+const configuredClientUrl = process.env.CLIENT_URL ?? (isProduction ? "" : "http://localhost:5173");
 const readBoolean = (name, fallback) => {
   const value = process.env[name];
   if (value === undefined) return fallback;
@@ -26,6 +27,30 @@ if (demoMode && authEnabled) {
 }
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("Invalid PORT configuration");
+}
+if (!configuredClientUrl) {
+  throw new Error("CLIENT_URL is required in production");
+}
+
+let clientUrl;
+try {
+  const parsedClientUrl = new URL(configuredClientUrl);
+  if (
+    !["http:", "https:"].includes(parsedClientUrl.protocol)
+    || parsedClientUrl.username
+    || parsedClientUrl.password
+    || parsedClientUrl.pathname !== "/"
+    || parsedClientUrl.search
+    || parsedClientUrl.hash
+  ) {
+    throw new Error();
+  }
+  if (isProduction && parsedClientUrl.protocol !== "https:") {
+    throw new Error();
+  }
+  clientUrl = parsedClientUrl.origin;
+} catch {
+  throw new Error("CLIENT_URL must be an origin without credentials, path, query, or fragment; production requires HTTPS");
 }
 
 const demoMongoUri = process.env.DEMO_MONGO_URI ?? "mongodb://127.0.0.1:27017/vandiren_demo";
@@ -91,7 +116,7 @@ export const env = {
   jwtSecret,
   jwtExpiresIn,
   jwtExpiresMs,
-  clientUrl: process.env.CLIENT_URL ?? "http://localhost:5173",
+  clientUrl,
   contactEmail: process.env.CONTACT_EMAIL ?? "",
   contactPhone: process.env.CONTACT_PHONE ?? "",
   authEnabled,

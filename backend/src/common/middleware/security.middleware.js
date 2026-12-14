@@ -4,16 +4,19 @@ import { rateLimit } from "express-rate-limit";
 
 import { env } from "../../config/env.js";
 
+const allowedOrigins = new Set([
+    env.clientUrl,
+    ...(env.nodeEnv === "production" ? [] : [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]),
+]);
+
 export const securityMiddleware = [
     helmet(),
 
     cors({
         origin: (origin, callback) => {
-            const allowedOrigins = new Set([
-                env.clientUrl,
-                "http://localhost:5173",
-                "http://127.0.0.1:5173",
-            ].filter(Boolean));
             callback(null, !origin || allowedOrigins.has(origin));
         },
         credentials: true,
