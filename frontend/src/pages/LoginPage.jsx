@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "../auth/AuthContext.jsx";
@@ -54,7 +54,6 @@ const words = {
     heroSecond: "has places to go.",
     heroDescription: "One calm place to keep your carts, customers and collections moving.",
     artTagline: "Built for everyday entrepreneurs",
-    backHome: "Back to home",
     showPassword: "Show password",
     hidePassword: "Hide password",
     copyright: "All rights reserved.",
@@ -104,7 +103,6 @@ const words = {
     heroSecond: "முன்னேறத் தயாராக உள்ளது.",
     heroDescription: "உங்கள் வண்டிகள், வாடிக்கையாளர்கள் மற்றும் வசூல்களை ஒரே இடத்தில் எளிதாக நிர்வகிக்கலாம்.",
     artTagline: "தினசரி தொழில்முனைவோருக்காக உருவாக்கப்பட்டது",
-    backHome: "முகப்புக்குத் திரும்பு",
     showPassword: "கடவுச்சொல்லைக் காட்டு",
     hidePassword: "கடவுச்சொல்லை மறை",
     copyright: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
@@ -294,7 +292,6 @@ export default function LoginPage() {
         <div className="login-art-footer"><span>✳</span> {text.artTagline}</div>
       </section>
       <section className="login-form-panel">
-        <Link className="back-home" to="/"><ArrowLeft size={16} /> {text.backHome}</Link>
         <motion.div className="login-form-wrap" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} lang={language === "ta" ? "ta" : "en"}>
           <div className="login-language">
             <button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")} aria-pressed={language === "en"}>English</button>

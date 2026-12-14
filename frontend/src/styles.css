@@ -299,17 +299,6 @@ body {
   background: linear-gradient(155deg, #fff 0%, #f8fbff 65%, #eff6ff 100%);
 }
 
-.back-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 28px;
-  color: #475569;
-  font-size: 13px;
-  font-weight: 650;
-  text-decoration: none;
-}
-
 .login-form-wrap {
   width: min(100%, 440px);
   align-self: center;
@@ -476,8 +465,7 @@ body {
 }
 
 .auth-link:hover,
-.auth-secondary:hover,
-.back-home:hover {
+.auth-secondary:hover {
   color: #1e40af;
   text-decoration: underline;
 }
